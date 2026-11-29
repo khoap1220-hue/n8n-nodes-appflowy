@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build package
+        run: npm run build
+
+      - name: Verify n8n manifest artifacts
+        run: |
+          test -f dist/credentials/AppFlowyApi.credentials.js
+          test -f dist/nodes/AppFlowy/AppFlowy.node.js
+          test -f dist/nodes/AppFlowy/AppFlowy.node.json
+          test -f dist/nodes/AppFlowy/appflowy.svg
+
+      - name: Run unit tests
+        run: npm test

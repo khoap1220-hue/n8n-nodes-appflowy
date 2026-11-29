@@ -1,0 +1,19 @@
+{
+	"node": "n8n-nodes-appflowy.appFlowy",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Productivity", "Data & Storage"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/khoap1220-hue/n8n-nodes-appflowy#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/khoap1220-hue/n8n-nodes-appflowy#readme"
+			}
+		]
+	},
+	"alias": ["AppFlowy", "AppFlowy Cloud", "Workspace", "Database", "Notes"]
+}
